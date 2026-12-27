@@ -11,7 +11,13 @@ require 'benchmark_driver/ruby_interface'
 require 'benchmark_driver/runner'
 require 'benchmark_driver/version'
 
-require 'benchmark'
-def Benchmark.driver(**args, &block)
-  BenchmarkDriver::RubyInterface.run(**args, &block)
+# Opens the standard library's Benchmark module without loading the library,
+# which benchmark_driver doesn't use.
+module Benchmark
+  # Runs the benchmarks defined in the block and reports the results through
+  # the selected output. Takes the same options as
+  # BenchmarkDriver::RubyInterface.run.
+  def self.driver(**args, &block)
+    BenchmarkDriver::RubyInterface.run(**args, &block)
+  end
 end
